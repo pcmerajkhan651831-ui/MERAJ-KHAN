@@ -1,0 +1,19 @@
+src/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── globals.css
+├── components/
+│   ├── 3d/
+│   │   ├── Scene.tsx           # R3F Canvas setup
+│   │   ├── FloatingShapes.tsx  # Interactive geometric objects
+│   │   └── Particles.tsx       # Starfield/particle dust
+│   ├── sections/
+│   │   ├── Hero.tsx
+│   │   ├── Services.tsx
+│   │   └── Portfolio.tsx
+│   └── ui/
+│       ├── Button.tsx          # Magnetic button component
+│       └── Cursor.tsx          # Custom GSAP follower cursor
+└── utils/
+    └── animations.ts           # Centralized GSAP ScrollTrigger configs

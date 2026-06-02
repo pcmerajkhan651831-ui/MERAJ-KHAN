@@ -1,0 +1,44 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+
+interface MagneticButtonProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export default function MagneticButton({ children, className = "" }: MagneticButtonProps) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!ref.current) return;
+    const { clientX, clientY } = e;
+    const { left, top, width, height } = ref.current.getBoundingClientRect();
+    
+    // Calculate vector distance from the center of the button
+    const x = clientX - (left + width / 2);
+    const y = clientY - (top + height / 2);
+    
+    // Attenuate movement strength (divide by 3 so it doesn't fly away)
+    setPosition({ x: x / 3, y: y / 3 });
+  };
+
+  const handleMouseLeave = () => {
+    setPosition({ x: 0, y: 0 });
+  };
+
+  return (
+    <motion.button
+      ref={ref}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      animate={{ x: position.x, y: position.y }}
+      transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
+      className={`relative z-10 ${className}`}
+    >
+      {children}
+    </motion.button>
+  );
+}
